@@ -39,8 +39,10 @@ termwiz = { version = "0.22.0", optional = true }
 time = { version = "0.3.11", optional = true, features = ["local-offset"] }
 unicode-segmentation = "1.10"
 unicode-truncate = "1"
-# See <https://github.com/ratatui/ratatui/issues/1271> for information about why we pin unicode-width
-unicode-width = "=0.2.1"
+# Upstream pins this to "=0.2.1" (see https://github.com/ratatui/ratatui/issues/1271).
+# Loosened here so codex consumers using rustyline 18+ (which need unicode-width >=0.2.2)
+# can resolve a single shared version.
+unicode-width = "^0.2"
 
 [target.'cfg(not(windows))'.dependencies]
 # termion is not supported on Windows
